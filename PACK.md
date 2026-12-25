@@ -32,3 +32,7 @@ Water movement is visual. Two travelling waves displace surface vertices while m
 The editable code lives under `shaders/lib`. The dimension folders contain small generated entry points. In the source folder, run `python3 tools/field.py` to regenerate the periodic noise and wave-slope data if needed, then `python3 tools/build.py` to generate entry points and the ZIP. Run `python3 tools/check.py` with glslangValidator installed or set `GLSLANG` to its executable path. The check matches the archive to the sources and compiles and links each preset for all three dimensions.
 
 The local source folder also contains **Preview.html** and **gallery/** with in-game captures. They stay outside the gameplay ZIP.
+
+## License
+
+Sunshower is distributed under the [MIT License](LICENSE).

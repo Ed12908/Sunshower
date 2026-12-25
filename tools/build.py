@@ -32,6 +32,7 @@ for folder, dimension in [('world0','OVERWORLD'), ('world-1','NETHER'), ('world1
             (base/f'{name}.{suffix}').write_text(pre+f'#include "/lib/{stage}.{suffix}"\n')
 out = root/'Sunshower.zip'
 with ZipFile(out,'w') as arc:
+    arc.writestr(ZipInfo('LICENSE'), (root/'LICENSE').read_bytes(), compress_type=ZIP_DEFLATED)
     for p in sorted(shaders.rglob('*')):
         if p.is_file() and not p.name.startswith('.'):
             arc.writestr(ZipInfo(p.relative_to(root).as_posix()),p.read_bytes(),compress_type=ZIP_DEFLATED)

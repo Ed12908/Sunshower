@@ -24,6 +24,7 @@ jobs:
           unzip -q Sunshower.zip -d "$RUNNER_TEMP/pack"
           diff -r shaders "$RUNNER_TEMP/pack/shaders"
           cmp PACK.md "$RUNNER_TEMP/pack/README.md"
+          cmp LICENSE "$RUNNER_TEMP/pack/LICENSE"
       - name: Publish the verified pack
         env:
           GH_TOKEN: ${{ github.token }}

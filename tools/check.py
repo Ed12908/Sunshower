@@ -30,6 +30,7 @@ def configure(src, flags):
 
 with ZipFile(root/'Sunshower.zip') as archive:
     assert archive.testzip() is None
+    assert archive.read('LICENSE') == (root/'LICENSE').read_bytes()
     for path in shaders.rglob('*'):
         if path.is_file():
             assert path.read_bytes() == archive.read(path.relative_to(root).as_posix()),path

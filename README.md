@@ -61,3 +61,7 @@ The second command checks the archive and links every preset and dimension with 
 ## Credits
 
 Photon Shaders 1.4 inspired the warm highlights, cool shade and coastal water. Sunshower uses original GLSL and a procedurally generated lookup texture. The gallery shows in-game captures from the same test world.
+
+## License
+
+Sunshower is distributed under the [MIT License](LICENSE).
