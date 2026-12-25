@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.zip binary
+*.vsh linguist-language=GLSL
+*.fsh linguist-language=GLSL
+shaders/world*/* linguist-generated

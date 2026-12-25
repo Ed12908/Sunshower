@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunshower • Shader comparison</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0b171a;color:#ebf3ed;margin:0;font:16px/1.5 system-ui,sans-serif}
+main{width:min(94%,1230px);margin:2.6rem auto 4rem}
+header,.controls,.row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:space-between}
+h1{font:normal clamp(2.8rem,6vw,5.2rem)/1.1 Georgia,serif;letter-spacing:-.05em;margin:.2rem 0 1rem}
+h2{font:normal 1.9rem Georgia,serif}
+small{color:#f3c08a;font-weight:bold;font-size:.73rem;letter-spacing:.16em;text-transform:uppercase}
+p{color:#bbcac8;max-width:65ch;margin:.3rem 0 1.5rem}
+label{display:flex;align-items:center;gap:.6rem;color:#bbcac8;font-size:.91rem}
+select{background:#152a2f;color:#fff;border:1px solid #426369;border-radius:.4rem;font:inherit;padding:.55rem}
+.controls{margin:.7rem 0 1rem;gap:.6rem}
+#compare{width:100%;position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:.65rem;background:#132325;--cut:48%}
+#compare img{width:100%;height:100%;inset:0;position:absolute;pointer-events:none}
+#leftImage{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#bar{position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:#fff;box-shadow:0 0 5px #0007}
+#bar:before{content:"‹  ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:100%;background:#fffcf3;color:#192729;font-size:1.35rem;text-align:center;width:2.5rem;line-height:2.5rem}
+input{position:absolute;cursor:ew-resize;inset:0;opacity:0;width:100%;height:100%;margin:0}
+#compare:focus-within{outline:3px solid #f3c08a;outline-offset:3px}
+.row{font-size:clamp(.8rem,2.1vw,1rem);margin:.7rem 0;gap:.25rem;color:#f3c08a}
+section{border-top:1px solid #314349;margin-top:2rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid img{width:100%;border-radius:.55rem;display:block;margin-bottom:.6rem}
+a{color:inherit;text-decoration:none}
+a:hover{color:#f3c08a;text-decoration:underline}
+@media(max-width:640px){main{margin:1.3rem auto}.grid{grid-template-columns:1fr}.controls{justify-content:start}#bar:before{width:1.8rem;line-height:1.8rem}}
+</style>
+</head>
+<body>
+<main>
+<small>Minecraft 1.21.1 &nbsp; / &nbsp; Intel Arc integrated graphics</small>
+<header>
+<h1>Sunshower</h1>
+<p>Drag the divider to compare the same camera view. Select a name below the image to open a full-resolution capture.</p>
+</header>
+<div class="controls">
+<label>Left <select id="left"></select></label>
+<label>View <select id="scene"><option value="beach">Coast</option><option value="trees">Forest</option></select></label>
+<label>Right <select id="right"></select></label>
+</div>
+<div id="compare">
+<img id="rightImage" alt=""><img id="leftImage" alt=""><div id="bar"></div>
+<input aria-label="Share of the left view" id="cut" type="range" min="0" max="100" value="48">
+</div>
+<div class="row"><a id="first"></a><a id="second"></a></div>
+<p>Captured at 2560 × 1440 with a 10-chunk render distance, VSync off, and a hidden game window. The sun and camera are fixed. Clouds, waves and mobs move between captures.</p>
+<section><h2>Sunshower throughout the day</h2>
+<div class="grid">
+<a href="gallery/pier.png"><img loading="lazy" src="gallery/pier.png" alt="Sunrise over the pier">Glow · Sunrise pier</a>
+<a href="gallery/moon.png"><img loading="lazy" src="gallery/moon.png" alt="Moonlight over the pier">Glow · Moonrise</a>
+<a href="gallery/sunrise.png"><img loading="lazy" src="gallery/sunrise.png" alt="A low sun reflected on the ocean">Sunrise over open water</a>
+<a href="gallery/dive.png"><img loading="lazy" src="gallery/dive.png" alt="Sunlight through the surface from underwater">Below the waves</a>
+<a href="gallery/dusk.png"><img loading="lazy" src="gallery/dusk.png" alt="The sun above the tree line">Evening on the coast</a>
+<a href="gallery/lantern.png"><img loading="lazy" src="gallery/lantern.png" alt="A lantern lighting a wooden pier">Lantern light</a>
+</div></section>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const presets = {arc:"Sunshower Arc",eco:"Sunshower Eco",glow:"Sunshower Glow",low:"Photon 1.4 Low",high:"Photon 1.4 High"};
+for(const side of ["left","right"]){
+  for(const [key,title] of Object.entries(presets)) byId(side).add(new Option(title,key));
+}
+byId("right").value = "low";
+function update(){
+  for(const side of ["left","right"]){
+    const key = byId(side).value;
+    const path = "gallery/"+key+"-"+byId("scene").value+".png";
+    const photo = byId(side+"Image"), link = byId(side==="left"?"first":"second");
+    photo.src = path;
+    photo.alt = presets[key]+" • "+byId("scene").value;
+    link.href = path;
+    link.textContent = presets[key]+" ↗";
+  }
+}
+for (const el of document.querySelectorAll("select")) el.onchange = update;
+byId("cut").oninput = e => byId("compare").style.setProperty("--cut",e.target.value+"%");
+update();
+</script>
+</body>
+</html>

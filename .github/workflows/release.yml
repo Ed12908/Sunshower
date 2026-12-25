@@ -1,0 +1,34 @@
+name: Publish Sunshower
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the packaged shader files
+        run: |
+          sha256sum --check Sunshower.zip.sha256
+          unzip -q Sunshower.zip -d "$RUNNER_TEMP/pack"
+          diff -r shaders "$RUNNER_TEMP/pack/shaders"
+          cmp PACK.md "$RUNNER_TEMP/pack/README.md"
+      - name: Publish the verified pack
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" Sunshower.zip Sunshower.zip.sha256 \
+            --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Sunshower $GITHUB_REF_NAME" \
+            --notes "Download **Sunshower.zip** and put it directly in your Minecraft shaderpacks folder. Select Sunshower in Iris and start with the Arc profile. Eco reduces the graphics workload. Glow adds softer shadows, shoreline reflections and layered clouds."
