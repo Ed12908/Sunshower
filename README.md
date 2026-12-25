@@ -13,8 +13,6 @@ Sunshower is a **performance shader pack** for Minecraft Java Edition and [Iris]
 3. Put **Sunshower.zip** in that folder. Keep it zipped.
 4. Select **Sunshower.zip**, enable shaders and click **Apply**. Start with **Arc** in **Shader Pack Settings**.
 
-Use the small pack download above for gameplay. GitHub’s source archive also contains the full-resolution comparison gallery and development tools.
-
 ## Choose a preset
 
 | Preset | Shadows | Water and sky |
