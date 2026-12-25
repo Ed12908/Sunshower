@@ -1,6 +1,6 @@
 # Sunshower
 
-An [Iris](https://www.irisshaders.dev/) shader pack for Minecraft Java Edition, built and tested on Intel Arc integrated graphics. Sunshower pairs warm sunlight and cool shadows with animated water, drifting clouds and a starry night sky.
+Sunshower is a **performance shader pack** for Minecraft Java Edition and [Iris](https://www.irisshaders.dev/), tuned for Intel Arc integrated graphics. Choose from three presets to balance frame rate with dynamic shadows, animated water and atmospheric lighting.
 
 **[Download Sunshower.zip](https://github.com/Ed12908/Sunshower/raw/refs/heads/main/Sunshower.zip)** · [Screenshots](gallery/) · [Performance tests](Performance.md) · [Settings guide](PACK.md)
 
