@@ -23,16 +23,6 @@ Use the small pack download above for gameplay. GitHub’s source archive also c
 | **Arc** · default | 1024² map, 48 blocks, hardware filtering | Two ripple layers, sky reflections and edge smoothing |
 | **Glow** | 1536² map, 64 blocks, four filtered samples | Three ripple layers, shoreline reflections and layered clouds |
 
-On integrated graphics, try a 10–12 chunk render distance first. For a little more performance while keeping dynamic shadows, lower **Light & Shadows → Shadow distance** to 32 blocks.
-
-| Arc · forest shade | Arc · underwater |
-| --- | --- |
-| ![Tree shadows on a grassy slope](gallery/arc-trees.png) | ![Sunlight refracted through the waves](gallery/dive.png) |
-| **Arc · coastline** | **Glow · moonrise** |
-| ![Blue water, sandy coast and a forest](gallery/arc-beach.png) | ![A lantern illuminating a wooden pier under the moon](gallery/moon.png) |
-
-To compare all three presets with Photon 1.4, download or clone the source and open `Preview.html` locally with the `gallery` folder beside it.
-
 ## Compatibility and limits
 
 | Minecraft Java | Iris | Tested |
