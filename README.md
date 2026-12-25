@@ -37,17 +37,6 @@ These tests used Fabric, Sodium and OpenGL. The pack has no dedicated Distant Ho
 
 In two fixed views at 2560 × 1440 on an Intel Core Ultra 5 125H, Arc averaged **182–212 FPS on the coast** and **170–174 FPS in the forest** across three short runs. The test used a hidden game window, 10 chunks of render distance, VSync off and a minimal mod setup. Other hardware, modpacks and world generation can change the results considerably. See the [test method](Performance.md) and [raw timings](Benchmarks.csv).
 
-## Build and check
-
-The editable GLSL lives in [shaders/lib](shaders/lib). The build generates the dimension entry points and packages the shader files together with [the in-pack guide](PACK.md). It uses Python 3 and the standard library.
-
-```sh
-python3 tools/build.py
-python3 tools/check.py
-```
-
-The second command checks the archive and links every preset and dimension with `glslangValidator`. If the validator is outside your PATH, set the `GLSLANG` environment variable to its executable path. Run `python3 tools/field.py` only when regenerating the periodic noise and water slope texture.
-
 ## Credits
 
 Photon Shaders 1.4 inspired the warm highlights, cool shade and coastal water. Sunshower uses original GLSL and a procedurally generated lookup texture. The gallery shows in-game captures from the same test world.
